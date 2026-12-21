@@ -1,0 +1,540 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Journal of Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F3EA',
+            cream: '#EFE9DC',
+            beige: '#E3D9C6',
+            parchment: '#D8CCB6',
+            coffee: '#4A3525',
+            espresso: '#2C1E14',
+            ink: '#26221E',
+            mutedink: '#5C5248',
+            goldleaf: '#B59A6D',
+            ribbon: '#7A2E2B'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Lora"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --ivory: #F7F3EA;
+      --cream: #EFE9DC;
+      --beige: #E3D9C6;
+      --coffee: #4A3525;
+      --espresso: #2C1E14;
+      --ink: #26221E;
+      --gold: #B59A6D;
+      --ribbon: #7A2E2B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #DCD2C0;
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Warm natural linen & soft wooden desk surface */
+    .desk-surface {
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(250, 245, 236, 0.72) 0%, rgba(214, 202, 182, 0.85) 68%, rgba(186, 172, 149, 0.96) 100%),
+        repeating-linear-gradient(0deg, rgba(74, 53, 37, 0.025) 0px, rgba(74, 53, 37, 0.025) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(74, 53, 37, 0.025) 0px, rgba(74, 53, 37, 0.025) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* Subtle SVG paper grain overlay */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+    }
+
+    /* Aged paper tones & gutter lighting */
+    .page-left-surface {
+      background:
+        linear-gradient(to right,
+          rgba(196, 182, 158, 0.28) 0%,
+          rgba(247, 243, 234, 0.96) 6%,
+          rgba(247, 243, 234, 1) 86%,
+          rgba(227, 217, 198, 0.65) 95%,
+          rgba(74, 53, 37, 0.22) 100%
+        );
+    }
+
+    .page-right-surface {
+      background:
+        linear-gradient(to left,
+          rgba(196, 182, 158, 0.28) 0%,
+          rgba(247, 243, 234, 0.96) 6%,
+          rgba(247, 243, 234, 1) 86%,
+          rgba(227, 217, 198, 0.65) 95%,
+          rgba(74, 53, 37, 0.24) 100%
+        );
+    }
+
+    .page-single-surface {
+      background:
+        linear-gradient(to right,
+          rgba(74, 53, 37, 0.16) 0%,
+          rgba(247, 243, 234, 0.98) 5%,
+          rgba(247, 243, 234, 1) 95%,
+          rgba(196, 182, 158, 0.25) 100%
+        );
+    }
+
+    /* Hardcover leather/bookcloth texture */
+    .hardcover-leather {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(98, 71, 50, 0.55) 0%, rgba(44, 30, 20, 0.96) 78%, rgba(30, 19, 12, 1) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leather)' opacity='0.14'/%3E%3C/svg%3E");
+      box-shadow:
+        0 26px 55px -12px rgba(28, 18, 10, 0.52),
+        0 10px 22px -6px rgba(28, 18, 10, 0.35),
+        inset 0 1px 1px rgba(255, 242, 220, 0.16),
+        inset -3px 0 8px rgba(0, 0, 0, 0.55),
+        inset 8px 0 14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Debossed gold/blind typography on cover */
+    .debossed-title {
+      color: #D6BE93;
+      text-shadow:
+        0 -1px 1px rgba(15, 9, 5, 0.88),
+        0 1px 0 rgba(255, 238, 204, 0.22);
+    }
+
+    .debossed-rule {
+      border-color: rgba(181, 154, 109, 0.42);
+      box-shadow:
+        0 1px 0 rgba(255, 240, 210, 0.12),
+        inset 0 1px 1px rgba(12, 7, 4, 0.75);
+    }
+
+    /* 3D Perspective Stage */
+    .book-stage {
+      perspective: 2400px;
+      perspective-origin: 50% 48%;
+    }
+
+    /* Cover swing animation */
+    .cover-swing {
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.05s cubic-bezier(0.32, 0.08, 0.22, 1), opacity 0.65s ease;
+    }
+
+    .cover-swing.is-opening {
+      transform: rotateY(-172deg);
+    }
+
+    /* Realistic stacked page edges on left & right of open hardcover */
+    .page-stack-left {
+      background: repeating-linear-gradient(
+        to right,
+        #EAE1D0 0px,
+        #D5C8B2 1px,
+        #F4EFE4 2px,
+        #DFD3BE 3px
+      );
+      box-shadow: inset -2px 0 4px rgba(44, 30, 20, 0.18);
+    }
+
+    .page-stack-right {
+      background: repeating-linear-gradient(
+        to left,
+        #EAE1D0 0px,
+        #D5C8B2 1px,
+        #F4EFE4 2px,
+        #DFD3BE 3px
+      );
+      box-shadow: inset 2px 0 4px rgba(44, 30, 20, 0.18);
+    }
+
+    /* 3D Turning Page Leaf Overlay */
+    .turning-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .turning-leaf.turn-forward {
+      right: 0;
+      transform-origin: left center;
+      animation: flipForward 0.72s cubic-bezier(0.42, 0.05, 0.22, 1) forwards;
+    }
+
+    .turning-leaf.turn-backward {
+      left: 0;
+      transform-origin: right center;
+      animation: flipBackward 0.72s cubic-bezier(0.42, 0.05, 0.22, 1) forwards;
+    }
+
+    @keyframes flipForward {
+      0% {
+        transform: rotateY(0deg);
+        box-shadow: -4px 4px 16px rgba(38, 34, 30, 0.12);
+      }
+      45% {
+        transform: rotateY(-88deg);
+        box-shadow: -18px 12px 32px rgba(38, 34, 30, 0.28);
+      }
+      100% {
+        transform: rotateY(-180deg);
+        box-shadow: 2px 4px 10px rgba(38, 34, 30, 0.08);
+      }
+    }
+
+    @keyframes flipBackward {
+      0% {
+        transform: rotateY(0deg);
+        box-shadow: 4px 4px 16px rgba(38, 34, 30, 0.12);
+      }
+      45% {
+        transform: rotateY(88deg);
+        box-shadow: 18px 12px 32px rgba(38, 34, 30, 0.28);
+      }
+      100% {
+        transform: rotateY(180deg);
+        box-shadow: -2px 4px 10px rgba(38, 34, 30, 0.08);
+      }
+    }
+
+    /* Mobile single page smooth fade/slide */
+    .mobile-turn-forward {
+      animation: mobileNext 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .mobile-turn-backward {
+      animation: mobilePrev 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    @keyframes mobileNext {
+      0% { opacity: 0.35; transform: translateX(14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes mobilePrev {
+      0% { opacity: 0.35; transform: translateX(-14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Vintage Polaroid & Photo Mounts */
+    .polaroid-frame {
+      background: #FAF7F0;
+      padding: 10px 10px 26px 10px;
+      box-shadow:
+        0 6px 16px -4px rgba(38, 34, 30, 0.22),
+        0 2px 4px rgba(38, 34, 30, 0.12),
+        inset 0 0 0 1px rgba(181, 154, 109, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      box-shadow:
+        0 10px 22px -4px rgba(38, 34, 30, 0.28),
+        0 3px 6px rgba(38, 34, 30, 0.14);
+    }
+
+    .vintage-photo-filter {
+      filter: sepia(0.16) contrast(0.96) brightness(0.98) saturate(0.88);
+    }
+
+    /* Photo corner mounts */
+    .photo-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #6B533B;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    /* Interactive Story-Style Photo Reshaping & Dragging */
+    .story-resizable-frame {
+      position: relative;
+      transition: box-shadow 0.25s ease;
+    }
+    .story-resizable-frame.is-selected-frame {
+      outline: 1.5px dashed rgba(74, 53, 37, 0.75);
+      outline-offset: 4px;
+      z-index: 25;
+      touch-action: none;
+    }
+    .story-handle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #FAF7F0;
+      border: 2px solid #4A3525;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(38, 34, 30, 0.35);
+      z-index: 30;
+      touch-action: none;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+    .story-resizable-frame:hover .story-handle,
+    .story-resizable-frame.is-selected-frame .story-handle {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .story-handle:hover,
+    .story-handle:active {
+      transform: scale(1.2);
+      background: #4A3525;
+    }
+    .story-handle-nw { top: -10px; left: -10px; cursor: nwse-resize; }
+    .story-handle-ne { top: -10px; right: -10px; cursor: nesw-resize; }
+    .story-handle-sw { bottom: -10px; left: -10px; cursor: nesw-resize; }
+    .story-handle-se { bottom: -10px; right: -10px; cursor: nwse-resize; }
+    .story-handle-e  { top: 50%; right: -10px; transform: translateY(-50%); width: 13px; height: 28px; cursor: ew-resize; }
+    .story-handle-s  { bottom: -10px; left: 50%; transform: translateX(-50%); width: 28px; height: 13px; cursor: ns-resize; }
+
+    /* Subtle silk ribbon bookmark */
+    .silk-ribbon {
+      background: linear-gradient(90deg, #61211E 0%, #873430 48%, #5B1E1B 100%);
+      box-shadow: 1px 2px 5px rgba(28, 18, 10, 0.35);
+      transition: height 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.25s ease;
+    }
+
+    .silk-ribbon::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      border-left: 11px solid #6E2724;
+      border-right: 11px solid #6E2724;
+      border-bottom: 8px solid transparent;
+    }
+
+    /* Custom subtle scrollbar */
+    .page-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .page-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(140, 122, 98, 0.32);
+      border-radius: 4px;
+    }
+
+    /* Native <input> fields for dates & captions (prevents mobile keyboard dismissal) */
+    .ink-input {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      touch-action: manipulation;
+      cursor: text;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(74, 53, 37, 0.35);
+      border-radius: 3px;
+      padding: 2px 6px;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .ink-input::placeholder {
+      color: rgba(92, 82, 72, 0.58);
+      opacity: 1;
+    }
+    .ink-input:hover {
+      background-color: rgba(181, 154, 109, 0.14);
+      border-bottom-color: rgba(74, 53, 37, 0.55);
+    }
+    .ink-input:focus {
+      background-color: rgba(181, 154, 109, 0.24);
+      border-bottom-color: transparent;
+      box-shadow: 0 1px 0 rgba(74, 53, 37, 0.65);
+    }
+    body.edit-ink-active .ink-input {
+      background-color: rgba(181, 154, 109, 0.18);
+      border-bottom: 1px solid rgba(74, 53, 37, 0.55);
+    }
+
+    .cover-title-input {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      touch-action: manipulation;
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      text-align: center;
+    }
+    .cover-title-input:focus {
+      background-color: rgba(181, 154, 109, 0.14);
+      border-radius: 6px;
+    }
+
+    /* Corner curl hint on hover */
+    .corner-hotspot {
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
+    .corner-hotspot:hover {
+      background: linear-gradient(135deg, transparent 50%, rgba(181, 154, 109, 0.22) 100%);
+    }
+    .corner-hotspot-left:hover {
+      background: linear-gradient(225deg, transparent 50%, rgba(181, 154, 109, 0.22) 100%);
+    }
+  </style>
+</head>
+<body class="desk-surface min-h-screen flex flex-col justify-between">
+  <!-- Hidden file inputs for single & bulk photograph uploads -->
+  <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+  <input type="file" id="bulkPhotoFileInput" accept="image/*" multiple class="hidden" />
+
+  <!-- Top Ambient Header / Status Whisper (Hidden in Shared Book-Only Mode) -->
+  <header id="topAmbientHeader" class="editor-only-control w-full max-w-6xl mx-auto px-4 pt-3 pb-1 flex items-center justify-between text-xs text-mutedink/80 tracking-widest uppercase">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-coffee/50"></span>
+      <span id="archiveBadgeLabel" class="font-serif text-[13px] tracking-[0.2em] text-coffee/80">Personal Archive</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <div id="saveStatus" class="font-hand text-base normal-case tracking-normal text-coffee/75 transition-opacity duration-500">
+        Preserved in ink
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Book Stage -->
+  <main class="flex-1 flex items-center justify-center px-3 sm:px-6 py-2 sm:py-4 book-stage">
+
+    <!-- CLOSED HARDCOVER BOOK VIEW -->
+    <section id="closedBookView" class="w-full flex flex-col items-center justify-center py-4">
+      <div
+        id="hardcoverElement"
+        role="button"
+        tabindex="0"
+        onclick="handleCoverClick(event)"
+        aria-label="Open A Journal of Memories"
+        class="cover-swing relative w-[310px] sm:w-[390px] md:w-[430px] h-[440px] sm:h-[540px] md:h-[590px] rounded-r-xl rounded-l-sm hardcover-leather cursor-pointer group flex flex-col justify-between p-7 sm:p-10 border border-[#3B281B]"
+      >
+        <!-- Book Spine Crease & Raised Bands on Left -->
+        <div class="absolute top-0 bottom-0 left-0 w-7 sm:w-9 bg-gradient-to-r from-black/45 via-transparent to-black/25 border-r border-black/35 rounded-l-sm pointer-events-none"></div>
+        <div class="absolute top-14 left-0 w-7 sm:w-9 h-1.5 bg-black/30 border-y border-goldleaf/15 pointer-events-none"></div>
+        <div class="absolute top-1/3 left-0 w-7 sm:w-9 h-1.5 bg-black/30 border-y border-goldleaf/15 pointer-events-none"></div>
+        <div class="absolute bottom-1/3 left-0 w-7 sm:w-9 h-1.5 bg-black/30 border-y border-goldleaf/15 pointer-events-none"></div>
+        <div class="absolute bottom-14 left-0 w-7 sm:w-9 h-1.5 bg-black/30 border-y border-goldleaf/15 pointer-events-none"></div>
+
+        <!-- Visible Page Edges along Right Side of Closed Book -->
+        <div class="absolute top-2 bottom-2 -right-2.5 w-2.5 rounded-r-sm page-stack-right border-y border-r border-coffee/40 pointer-events-none"></div>
+
+        <!-- Peeking Silk Bookmark Ribbon at Bottom -->
+        <div class="silk-ribbon absolute -bottom-5 right-14 w-[22px] h-9 pointer-events-none"></div>
+
+        <!-- Minimal Debossed Cover Frame -->
+        <div class="relative z-10 flex-1 ml-3 sm:ml-4 border debossed-rule p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+          <!-- Main Debossed Title (Click title in editor mode to rename) -->
+          <div class="my-auto px-2 w-full">
+            <h1 id="coverTitleDisplay" class="font-serif text-3xl sm:text-4xl md:text-[42px] leading-[1.18] font-medium tracking-wide debossed-title">
+              A Journal<br />
+              <span class="italic font-normal text-2xl sm:text-3xl text-goldleaf/90">of</span><br />
+              Memories
+            </h1>
+            <input
+              id="coverTitleInput"
+              type="text"
+              value="A Journal of Memories"
+              aria-label="Edit cover title"
+              class="hidden cover-title-input font-serif text-2xl sm:text-3xl md:text-[36px] leading-[1.2] font-medium tracking-wide debossed-title mt-2"
+            />
+            <div class="w-12 h-[1px] bg-goldleaf/35 mx-auto mt-6"></div>
+          </div>
+
+          <!-- Subtle Bottom Prompt -->
+          <span class="font-serif text-[11px] tracking-[0.26em] uppercase text-goldleaf/65 group-hover:text-goldleaf transition-colors">
+            Open
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN HARDCOVER BOOK SPREAD VIEW -->
+    <section id="openBookView" class="hidden w-full max-w-[1140px] mx-auto flex-col items-center">
+
+      <!-- Discrete Top-Edge Chapter Tabs -->
+      <div
+        id="chapterTabsBar"
+        aria-label="Chapter Tabs"
+        class="w-full max-w-[1060px] px-3 sm:px-6 flex items-end justify-start gap-1 sm:gap-2 overflow-x-auto z-10 -mb-[1px]"
+      ></div>
+
+      <!-- Outer Hardcover Binding Board -->
+      <div class="relative w-full rounded-lg sm:rounded-xl p-2 sm:p-3.5 hardcover-leather border border-[#3B281B]">
+
+        <!-- Left & Right Thick Stacked Paper Edges (Desktop) -->
+        <div class="hidden md:block absolute top-3.5 bottom-3.5 left-1.5 w-3 page-stack-left rounded-l-sm z-10 pointer-events-none"></div>
+        <div class="hidden md:block absolute top-3.5 bottom-3.5 right-1.5 w-3 page-stack-right rounded-r-sm z-10 pointer-events-none"></div>
+
+        <!-- Inner Paper Spread Container -->
+        <div id="bookPaperContainer" class="relative w-full md:px-2.5">
+          <div
+            id="spreadWrapper"
+            class="relative w-full min-h-[540px] sm:min-h-[610px] md:h-[640px] bg-ivory paper-grain rounded shadow-inner overflow-hidden flex flex-col md:flex-row"
+          >
+            <!-- Silk Ribbon Bookmark Toggle (Top Right of Spread) -->
+            <button
+              id="bookmarkRibbonBtn"
+              type="button"
+              title="Bookmark this spread"
+              aria-label="Bookmark this spread"
+              class="silk-ribbon absolute top-0 right-7 sm:right-11 w-[22px] z-30 cursor-pointer focus:outline-none"
+              style="height: 36px;"
+            ></button>
+
+            <!-- Central Spine Gutter Shadow (Desktop Two-Page View) -->
+            <div
+              class="hidden md:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-10 pointer-events-none z-20"
+              style="background: linear-gradient(90deg, rgba(44,30,20,0) 0%, rgba(44,30,20,0.08) 34%, rgba(30,19,12,0.24) 50%, rgba(44,30,20,0.08) 66%, rgba(44,30,20,0) 100%);"
+            ></div>
+
+            <!-- LEFT PAGE (Desktop) / ACTIVE PAGE (Mobile) -->
+            <article
+              id="leftPageSlot"
+              class="relative w-full md:w-1/2 h-full page-single-surface md:page-left-surface paper-grain px-6 sm:px-10 md:px-11 py-7 sm:py-9 flex flex-col justify-between page-scroll overflow-y-auto"
+            ></article>
+
+            <!-- RIGHT PAGE (Desktop Only) -->
+            <article
+              id="rightPageSlot"
+              class="hidden md:flex relative w-1/2 h-full page-right-surface paper-grain px-11 py-9 flex-col justify-between page-scroll overflow-y-auto border-l border-coffee/10"
+            ></article>
+
+            <!-- Subtle Drag-and-Drop Multi-Photo Overlay -->
+            <div
+              id="dropZoneOverlay"
+              class="hidden absolute inset-2 z-40 rounded border-2 border-dashed border-coffee/55 bg-ivory/90 backdrop-blur-[1px] flex-col items-center justify-center text-center p-6 pointer-events-none"
+            >
+              <div class="font-serif text-2xl sm:text-3x
